@@ -1,0 +1,27 @@
+{
+  "[opencode]": {
+    "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/omo.schema.json",
+    "disabled_agents": [
+      "prometheus",
+      "hephaestus",
+      "oracle",
+      "explore",
+      "librarian",
+      "multimodal-looker",
+      "metis",
+      "momus",
+      "atlas",
+      "sisyphus-junior"
+    ],
+    "agents": {
+      "sisyphus": {
+        "models": [
+          "openai/gpt-6.2-sol",
+          "openai/gpt-6.1-terra"
+        ],
+        "prompt_append": "Выполняй конвейер автономно согласно AGENTS.md. Последовательно делегируй задачи только агентам test-designer, env-engineer, test-runner и coverage-auditor. При делегировании используй load_skills=[]. Не загружай дополнительные skills. Не выполняй терминальные команды, не изменяй файлы и не создавай Git-коммиты. Автоматически проверяй результаты этапов и управляй повторными итерациями. Не запрашивай подтверждение перехода между этапами или расширение прав доступа. После завершения сформируй итоговую сводку."
+      }
+    }
+  },
+  "_migrations": ["2026-08-reasoning-unification"]
+}
