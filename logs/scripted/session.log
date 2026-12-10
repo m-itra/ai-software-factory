@@ -1,0 +1,125 @@
+== iteration 1: test-designer ==
+[0m
+> test-designer · gpt-6.1-terra
+[0m
+[0m✱ [0mGlob "tests/test_attention.py"[90m 0 matches[0m
+[0m✱ [0mGlob "logs/scripted/iteration-1/**"[90m 0 matches[0m
+[0m→ [0mRead src/attention.py
+[0m✗ [0mRead logs/scripted/iteration-1 failed
+[91m[1mError: [0mFile not found: /home/mitra/ai-software-factory/logs/scripted/iteration-1
+[0m✱ [0mGlob "**/AGENTS.md"[90m 1 match[0m
+[0m% [0mPatch 2 files
+Созданы тесты `tests/test_attention.py` и отчёт этапа `logs/scripted/iteration-1/test-designer/stage.json`.
+
+Тесты не запускались согласно ограничениям.
+== iteration 1: env-engineer ==
+[0m
+> env-engineer · gpt-6.1-terra
+[0m
+[0m✱ [0mGlob "logs/scripted/iteration-1/env-engineer/**"[90m 0 matches[0m
+[0m✱ [0mGlob "**/AGENTS.md"[90m 1 match[0m
+[0m→ [0mRead src/attention.py
+[0m→ [0mRead tests/test_attention.py
+[0m→ [0mRead logs/scripted/iteration-1/test-designer/stage.json
+[0m% [0mPatch 2 files
+[0m% [0mPatch 1 file
+Окружение для `mode=scripted`, `iteration=1` подготовлено.
+
+- Проверены исходный код, тесты и статус предыдущего этапа (`OK`).
+- Созданы `requirements.txt` и `Dockerfile` для Python 3.12, CPU и Triton Interpreter.
+- Сохранён отчёт `logs/scripted/iteration-1/env-engineer/stage.json`.
+
+Docker-образ не собирался, зависимости не устанавливались. Их совместимость проверит агент test-runner.
+== iteration 1: test-runner ==
+[0m
+> test-runner · gpt-6.1-terra
+[0m
+[0m# [0mTodos
+[•] Проверить входные файлы и отчёты предыдущих этапов
+[ ] Сохранить входные файлы и собрать Docker-образ
+[ ] Запустить тесты, проверить отчёты и сохранить итог
+[0m
+[0m✱ [0mGlob "{src/attention.py,tests/test_attention.py,requirements.txt,Dockerfile}"[90m 4 matches[0m
+[0m✱ [0mGlob "logs/scripted/iteration-1/**"[90m 2 matches[0m
+[0m✱ [0mGlob "**/*test-runner*"[90m 0 matches[0m
+[0m→ [0mRead logs/scripted/iteration-1
+[0m→ [0mRead Dockerfile
+[0m→ [0mRead logs/scripted/iteration-1/env-engineer/stage.json
+[0m→ [0mRead logs/scripted/iteration-1/test-designer/stage.json
+Входные файлы и отчёты обоих предыдущих этапов найдены; параметры и статусы отчётов соответствуют `scripted`, итерации 1. Каталога результатов test-runner пока нет.
+[0m
+[0m# [0mTodos
+[✓] Проверить входные файлы и отчёты предыдущих этапов
+[•] Сохранить входные файлы и собрать Docker-образ
+[ ] Запустить тесты, проверить отчёты и сохранить итог
+[0m
+[0m$ [0mls "logs/scripted/iteration-1" && mkdir "logs/scripted/iteration-1/test-runner" && cp "tests/test_attention.py" "logs/scripted/iteration-1/test-designer/test_attention.py" && cp "requirements.txt" "Dockerfile" "logs/scripted/iteration-1/env-engineer/" && docker build -t lab3-attention:cpu . > "logs/scripted/iteration-1/test-runner/build.log" 2>&1; result=$?; printf 'build exit code: %s\n' "$result"; exit "$result"
+env-engineer
+test-designer
+build exit code: 0
+[0m
+[0m# [0mTodos
+[✓] Проверить входные файлы и отчёты предыдущих этапов
+[✓] Сохранить входные файлы и собрать Docker-образ
+[•] Запустить тесты, проверить отчёты и сохранить итог
+[0m
+Образ собран успешно. Запускаю pytest в контейнере с исходниками и тестами в режиме только для чтения.
+[0m$ [0mdocker run --rm -e TRITON_INTERPRET=1 -e PYTHONDONTWRITEBYTECODE=1 -e COVERAGE_FILE=/artifacts/.coverage -v "$PWD/src:/work/src:ro" -v "$PWD/tests:/work/tests:ro" -v "$PWD/logs/scripted/iteration-1/test-runner:/artifacts:rw" lab3-attention:cpu python -m pytest -p no:cacheprovider --cov=src --cov-branch --cov-report=xml:/artifacts/coverage.xml --cov-report=term --junitxml=/artifacts/junit.xml /work/tests > "logs/scripted/iteration-1/test-runner/last_run.log" 2>&1; result=$?; printf 'docker/pytest exit code: %s\n' "$result"; exit "$result"
+docker/pytest exit code: 0
+[0m
+[0m→ [0mRead logs/scripted/iteration-1/test-runner/last_run.log
+[0m→ [0mRead logs/scripted/iteration-1/test-runner/junit.xml[90m [limit=10][0m
+[0m→ [0mRead logs/scripted/iteration-1/test-runner/coverage.xml[90m [limit=12][0m
+[0m→ [0mRead logs/scripted/iteration-1/test-runner/build.log[90m [limit=15][0m
+[0m
+[0m$ [0mpython -c 'import xml.etree.ElementTree as E; from pathlib import Path; p=Path("logs/scripted/iteration-1/test-runner"); j=E.parse(p/"junit.xml").getroot(); suites=j.findall("testsuite") if j.tag == "testsuites" else [j]; assert suites and all(s.tag == "testsuite" for s in suites); counts={k:sum(int(s.attrib[k]) for s in suites) for k in ("tests", "skipped", "failures", "errors")}; cases=j.findall(".//testcase"); assert counts == {"tests":28,"skipped":0,"failures":0,"errors":0} and len(cases)==counts["tests"] and not any(c.find(t) is not None for c in cases for t in ("skipped", "failure", "error")); c=E.parse(p/"coverage.xml").getroot(); assert c.tag == "coverage" and c.find("packages") is not None and c.findall(".//class") and int(c.attrib["lines-valid"]) > 0; print("JUnit:", counts, "testcases:", len(cases)); print("Coverage XML: valid, contains classes and lines")' && cp "logs/scripted/iteration-1/test-runner/coverage.xml" "coverage.xml" && cmp "logs/scripted/iteration-1/test-runner/coverage.xml" "coverage.xml"
+/bin/bash: line 1: python: command not found
+[0m
+[0m$ [0mpython3 -c 'import xml.etree.ElementTree as E; from pathlib import Path; p=Path("logs/scripted/iteration-1/test-runner"); j=E.parse(p/"junit.xml").getroot(); suites=j.findall("testsuite") if j.tag == "testsuites" else [j]; assert suites and all(s.tag == "testsuite" for s in suites); counts={k:sum(int(s.attrib[k]) for s in suites) for k in ("tests", "skipped", "failures", "errors")}; cases=j.findall(".//testcase"); assert counts == {"tests":28,"skipped":0,"failures":0,"errors":0} and len(cases)==counts["tests"] and not any(c.find(t) is not None for c in cases for t in ("skipped", "failure", "error")); c=E.parse(p/"coverage.xml").getroot(); assert c.tag == "coverage" and c.find("packages") is not None and c.findall(".//class") and int(c.attrib["lines-valid"]) > 0; print("JUnit:", counts, "testcases:", len(cases)); print("Coverage XML: valid, contains classes and lines")' && cp "logs/scripted/iteration-1/test-runner/coverage.xml" "coverage.xml" && cmp "logs/scripted/iteration-1/test-runner/coverage.xml" "coverage.xml"
+JUnit: {'tests': 28, 'skipped': 0, 'failures': 0, 'errors': 0} testcases: 28
+Coverage XML: valid, contains classes and lines
+[0m
+[0m% [0mPatch 1 file
+[0m
+[0m# [0mTodos
+[✓] Проверить входные файлы и отчёты предыдущих этапов
+[✓] Сохранить входные файлы и собрать Docker-образ
+[✓] Запустить тесты, проверить отчёты и сохранить итог
+[0m
+**Статус этапа: OK** — `mode=scripted`, итерация 1.
+
+- Docker-образ `lab3-attention:cpu` собран; код возврата сборки — `0`.
+- Pytest выполнен в контейнере с `TRITON_INTERPRET=1`; код возврата — `0`.
+- Прошли **28 тестов**; пропусков, падений и ошибок нет.
+- `junit.xml` и `coverage.xml` проверены. Отчёт покрытия также скопирован в корень проекта.
+
+Результаты сохранены в `logs/scripted/iteration-1/test-runner/`, итоговый статус — в `run_result.json`. Анализ порога покрытия на этом этапе не выполнялся.
+== iteration 1: coverage-auditor ==
+[0m
+> coverage-auditor · gpt-6.1-terra
+[0m
+[0m→ [0mRead logs/scripted/iteration-1/test-runner/run_result.json
+[0m→ [0mRead logs/scripted/iteration-1/test-runner/last_run.log
+[0m→ [0mRead logs/scripted/iteration-1/test-runner/junit.xml
+[0m→ [0mRead logs/scripted/iteration-1/test-runner/coverage.xml
+[0m% [0mPatch 2 files
+**Вердикт: PASS.** Покрытие строк — 100% при пороге 80%; покрытие ветвей — 100%. Все 28 тестов прошли без ошибок и пропусков.
+
+Созданы два идентичных отчёта:
+
+- `pipeline_result.json`
+- `logs/scripted/iteration-1/coverage-auditor/pipeline_result.json`
+
+Результаты получены в Triton Interpreter на CPU и не подтверждают компиляцию или выполнение ядра на GPU.
+{
+  "mode": "scripted",
+  "iteration": 1,
+  "backend": "triton_interpreter_cpu",
+  "status": "PASS",
+  "coverage": 100,
+  "threshold": 80,
+  "uncovered": [],
+  "missing_branches": [],
+  "recommendation": "Покрытие строк составляет 100% (40 из 40), покрытие ветвей — 100% (6 из 6); порог достигнут. Результаты получены в режиме Triton Interpreter на CPU и не подтверждают компиляцию или выполнение ядра на GPU; для этого необходима отдельная проверка."
+}
+PASS at iteration 1

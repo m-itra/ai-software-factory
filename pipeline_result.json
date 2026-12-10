@@ -1,0 +1,11 @@
+{
+  "mode": "scripted",
+  "iteration": 1,
+  "backend": "triton_interpreter_cpu",
+  "status": "PASS",
+  "coverage": 100,
+  "threshold": 80,
+  "uncovered": [],
+  "missing_branches": [],
+  "recommendation": "Покрытие строк составляет 100% (40 из 40), покрытие ветвей — 100% (6 из 6); порог достигнут. Результаты получены в режиме Triton Interpreter на CPU и не подтверждают компиляцию или выполнение ядра на GPU; для этого необходима отдельная проверка."
+}

@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /work
+plugins: cov-7.0.0
+collected 28 items
+
+tests/test_attention.py ............................                     [100%]
+
+------------------- generated xml file: /artifacts/junit.xml -------------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name               Stmts   Miss Branch BrPart  Cover
+----------------------------------------------------
+src/attention.py      40      0      6      0   100%
+----------------------------------------------------
+TOTAL                 40      0      6      0   100%
+Coverage XML written to file /artifacts/coverage.xml
+============================= 28 passed in 30.12s ==============================

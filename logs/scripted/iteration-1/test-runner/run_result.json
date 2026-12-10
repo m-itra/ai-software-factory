@@ -1,0 +1,14 @@
+{
+  "mode": "scripted",
+  "iteration": 1,
+  "backend": "triton_interpreter_cpu",
+  "status": "OK",
+  "build_exit_code": 0,
+  "exit_code": 0,
+  "tests": 28,
+  "skipped": 0,
+  "failed": 0,
+  "errors": 0,
+  "log": "logs/scripted/iteration-1/test-runner/last_run.log",
+  "coverage_file": "logs/scripted/iteration-1/test-runner/coverage.xml"
+}
