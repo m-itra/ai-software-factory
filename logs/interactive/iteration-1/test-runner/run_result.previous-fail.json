@@ -1,0 +1,15 @@
+{
+  "mode": "interactive",
+  "iteration": 1,
+  "backend": "triton_interpreter_cpu",
+  "status": "FAIL",
+  "build_exit_code": 0,
+  "exit_code": 0,
+  "tests": 29,
+  "skipped": 0,
+  "failed": 0,
+  "errors": 0,
+  "log": "logs/interactive/iteration-1/test-runner/last_run.log",
+  "coverage_file": "logs/interactive/iteration-1/test-runner/coverage.xml",
+  "reason": "Infrastructure error: first run_result.json writer could not start because host python command was not found (exit 127)."
+}

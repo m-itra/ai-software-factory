@@ -1,0 +1,11 @@
+{
+  "mode": "interactive",
+  "iteration": 1,
+  "backend": "triton_interpreter_cpu",
+  "status": "PASS",
+  "coverage": 100,
+  "threshold": 80,
+  "uncovered": [],
+  "missing_branches": [],
+  "recommendation": "Порог достигнут: корневой line-rate=1, покрыты все 40 измеренных строк; по отчёту покрыты 6 из 6 измеренных ветвей. Метрика относится только к строкам и ветвям, зарегистрированным в coverage.xml для src/attention.py; она не гарантирует измерение всех участков Triton-ядра в режиме интерпретации. Результаты получены в Triton Interpreter на CPU и не подтверждают компиляцию или выполнение ядра на GPU; для этого необходима отдельная проверка."
+}

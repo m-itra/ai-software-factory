@@ -1,0 +1,6 @@
+{
+  "mode": "interactive",
+  "iteration": 1,
+  "status": "OK",
+  "files": ["requirements.txt", "Dockerfile"]
+}
